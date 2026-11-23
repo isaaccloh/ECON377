@@ -8,45 +8,33 @@
 ## ECN 377 - Day 25 STARTER  |  Two-sided tests; testing beta = a
 ## ------------------------------------------------------------------
 ## H1: beta != 0  ->  reject H0 if |t| > c,  c = qt(1 - alpha/2, df)   (alpha/2 in EACH tail)
-## H0: beta = a   ->  t = (beta-hat - a) / se, then the same steps.
+## H0: beta = a   ->  t = (beta-hat - a) / se, then the same steps (one- or two-sided).
 ## R's "t value" column always tests beta = 0.
+## We start with the two-sided DEMO at the end of D24_starter.R.
 ## Fill each ______ and ANSWER, then upload to GitHub.
 ## ------------------------------------------------------------------
 
 library(wooldridge)
 
-## ---- Warm-up: Example 4.2 in logs (one-sided, H1: beta < 0) ----
-## What you're learning: the log form gives a different conclusion than the level form.
-data("meap93")
-reg <- lm(math10 ~ log(totcomp) + log(staff) + log(enroll), data = meap93)
-s <- summary(reg)$coefficients
-t_enroll <- s[4, 3]                        # row 4 = log(enroll), column 3 = t value
-c_left <- qt(0.05, df = reg$df.residual)   # 5% critical value, left tail
-t_enroll
-c_left
-
-## ---- Demo: skipping class and ACT (Example 4.3, two-sided) ----
-## What you're learning: compare |t| with c = qt(1 - alpha/2, df).
-data("gpa1")
-reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
-s <- summary(reg)$coefficients
-s
-c_two <- qt(0.975, df = reg$df.residual)   # 5% two-sided critical value
-c_two
-abs(s[4, 3])                               # row 4 = skipped
-abs(s[3, 3])                               # row 3 = ACT
-
-## ---- Demo: test H0: beta = 1 by hand (Example 4.4) ----
-## What you're learning: the "t value" column tests beta = 0 only. For beta = 1, rebuild t.
+## ---- Example 4.4 (one-sided): does crime rise more than one-for-one with enrollment? ----
+## H0: beta = 1 vs H1: beta > 1 for log(enroll)
 data("campus")
 reg <- lm(log(crime) ~ log(enroll), data = campus)
 s <- summary(reg)$coefficients
-tval <- (s[2, 1] - 1) / s[2, 2]                 # row 2 = log(enroll); column 1 estimate, column 2 se
-c_right <- qt(0.95, df = reg$df.residual)       # H1: beta > 1
-c_two <- qt(0.975, df = reg$df.residual)        # H1: beta != 1 (two-sided)
-tval
-c_right
-c_two
+s
+t_enroll <- ______    # t for H0: beta = 1   (hint: the "t value" column tests beta = 0)
+c_right <- ______     # 5% critical value
+## Reject H0 at 5%?                           ANSWER:
+
+## ---- Example 4.5 (two-sided): is the price elasticity of nox equal to -1? ----
+## H0: beta = -1 vs H1: beta != -1 for log(nox)
+data("hprice2")
+reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
+s <- summary(reg)$coefficients
+s
+t_nox <- ______       # t for H0: beta = -1
+c_two <- ______       # 5% critical value   (hint: how much in each tail?)
+## Reject H0 at 5%?                           ANSWER:
 
 ## ================= PROBLEMS (your turn) =========================
 ## H0: beta = 0 vs H1: beta != 0, alpha = 0.05, df = 40
@@ -61,9 +49,9 @@ c3 <- ______   # (a) critical value   (hint: qt(1 - alpha/2, df = 40))
 t_c <- ______   # (c) t-statistic   (hint: (beta-hat - 1) / se)
 ## (c) Reject?                                ANSWER:
 
-## (d) Example 4.5 in R: is the price elasticity of nox equal to -1?
-data("hprice2")
-reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
-s <- summary(reg)$coefficients
-t_nox <- ______   # t for H0: beta = -1   (hint: row 2; (estimate - (-1)) / se)
-## (d) With c = 1.96, reject H0: beta = -1?   ANSWER:
+## ---- If time: p-values, a preview of Day 26 ----
+## Column 4, Pr(>|t|), is the two-sided p-value for H0: beta = 0. Reject at level alpha if p < alpha.
+data("gpa1")
+reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
+summary(reg)$coefficients          # skipped: p about 0.002 (reject at 5%); ACT: p about 0.17 (fail to reject)
+2 * (1 - pt(2.10, df = 18))        # Day 24 demo: t = 2.10 at n = 20 has p = 0.05
