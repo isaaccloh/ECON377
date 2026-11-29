@@ -7,11 +7,10 @@
 
 ## ECN 377 - Day 26 STARTER  |  p-values; confidence intervals
 ## ------------------------------------------------------------------
-## p-value = smallest alpha at which we reject H0.   Reject H0 at level alpha if p < alpha.
-##   H0: beta = 0  ->  the Pr(>|t|) column (column 4).
-##   H0: beta = a  ->  t = (beta-hat - a) / se,  p = 2 * (1 - pt(abs(t), df = reg$df.residual)).
-## 95% CI = beta-hat +/- qt(0.975, df) * se = confint(reg, level = 0.95).
-##   a inside the CI  =  fail to reject H0: beta = a (two-sided, 5%).
+## p-value = smallest alpha at which we reject H0.   Reject H0 if alpha > p.
+##   1. t = (beta-hat - a) / se      2. p = 2 * (1 - pt(abs(t), df = reg$df.residual))
+##   (for a = 0, R reports p: the Pr(>|t|) column, column 4)
+## 95% CI: confint(reg, level = 0.95).   a in the CI  =  fail to reject H0: beta = a (two-sided, 5%).
 ## Fill each ______ and ANSWER, then upload to GitHub.
 ## ------------------------------------------------------------------
 
@@ -40,9 +39,8 @@ p_enroll <- ______    # two-sided p-value   (hint: 2 * (1 - pt(...)))
 ## ---- Example 4.5 again: hprice2 ----
 data("hprice2")
 reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
-s <- summary(reg)$coefficients
-confint(reg, level = 0.95)         # KNOW THIS: one row per coefficient
-lower_nox <- ______   # lower bound for log(nox) by hand   (hint: estimate - qt(0.975, df) * se)
+ci <- ______          # 95% CI for every coefficient   (hint: confint(reg, level = ...))
+ci
 ## Is -1 inside the log(nox) CI? Reject H0: beta = -1 at 5%?   ANSWER:
 ## Is 0 inside? Reject H0: beta = 0 at 5%?                     ANSWER:
 
