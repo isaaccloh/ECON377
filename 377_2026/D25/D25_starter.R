@@ -16,6 +16,16 @@
 
 library(wooldridge)
 
+## ---- Example 4.3 (two-sided): skipping class and ACT ----
+## H0: beta = 0 vs H1: beta != 0, for skipped and for ACT
+data("gpa1")
+reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
+s <- summary(reg)$coefficients
+s
+c_two <- ______       # 5% critical value   (hint: how much in each tail?)
+## skipped: reject H0 at 5%?                  ANSWER:
+## ACT: reject H0 at 5%?                      ANSWER:
+
 ## ---- Example 4.4 (one-sided): does crime rise more than one-for-one with enrollment? ----
 ## H0: beta = 1 vs H1: beta > 1 for log(enroll)
 data("campus")
@@ -33,7 +43,7 @@ reg <- lm(log(price) ~ log(nox) + log(dist) + rooms + stratio, data = hprice2)
 s <- summary(reg)$coefficients
 s
 t_nox <- ______       # t for H0: beta = -1
-c_two <- ______       # 5% critical value   (hint: how much in each tail?)
+c_two <- ______       # 5% critical value
 ## Reject H0 at 5%?                           ANSWER:
 
 ## ================= PROBLEMS (your turn) =========================
@@ -48,10 +58,3 @@ c3 <- ______   # (a) critical value   (hint: qt(1 - alpha/2, df = 40))
 ## beta-hat = 0.8, se = 0.25. H0: beta = 1 vs H1: beta != 1, alpha = 0.05, use c = 2
 t_c <- ______   # (c) t-statistic   (hint: (beta-hat - 1) / se)
 ## (c) Reject?                                ANSWER:
-
-## ---- If time: p-values, a preview of Day 26 ----
-## Column 4, Pr(>|t|), is the two-sided p-value for H0: beta = 0. Reject at level alpha if p < alpha.
-data("gpa1")
-reg <- lm(colGPA ~ hsGPA + ACT + skipped, data = gpa1)
-summary(reg)$coefficients          # skipped: p about 0.002 (reject at 5%); ACT: p about 0.17 (fail to reject)
-2 * (1 - pt(2.10, df = 18))        # Day 24 demo: t = 2.10 at n = 20 has p = 0.05
